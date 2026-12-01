@@ -1,31 +1,63 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ajmal Kx — Computer Science student and developer building modern web experiences and software projects.">
-    <meta name="theme-color" content="#05070d">
-    <title>Ajmal Kx | Web Developer</title>
+    <meta name="description" content="Ajmal Kx — Computer Science student and web developer crafting cinematic digital experiences, interactive web applications, and practical software.">
+    <meta name="theme-color" content="#060608">
+    <title>Ajmal Kx — Creative Web Developer &amp; Software Builder</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <!-- Cinematic Shutter Preloader -->
     <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="preloader-mark">AK</div>
-        <div class="preloader-line"><span></span></div>
-        <p class="preloader-text">Loading Portfolio</p>
+        <div class="preloader-curtain preloader-curtain-top"></div>
+        <div class="preloader-curtain preloader-curtain-bottom"></div>
+        <div class="preloader-core">
+            <div class="preloader-aperture">
+                <span>AK</span>
+            </div>
+            <div class="preloader-meta">
+                <span class="preloader-label">DIRECTOR'S CUT // PORTFOLIO</span>
+                <span class="preloader-counter" id="preloader-counter">00%</span>
+            </div>
+            <div class="preloader-bar"><span id="preloader-bar-fill"></span></div>
+        </div>
     </div>
 
+    <!-- Scroll Progress & Atmospheric Canvas -->
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
     <canvas id="scene-canvas" aria-hidden="true"></canvas>
-    <div class="page-noise" aria-hidden="true"></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="ambient-spotlight" id="ambient-spotlight" aria-hidden="true"></div>
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="cinema-vignette" aria-hidden="true"></div>
 
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true">
+        <span class="cursor-label" id="cursor-label"></span>
+    </div>
+
+    <!-- Right-side Chapter Scrubber -->
+    <aside class="chapter-rail" aria-label="Section progress">
+        <a href="#home" class="chapter-pip active" data-section="home" data-label="00 // Intro"><span></span></a>
+        <a href="#about" class="chapter-pip" data-section="about" data-label="01 // Dossier"><span></span></a>
+        <a href="#skills" class="chapter-pip" data-section="skills" data-label="02 // Arsenal"><span></span></a>
+        <a href="#projects" class="chapter-pip" data-section="projects" data-label="03 // Works"><span></span></a>
+        <a href="#benchmarks" class="chapter-pip" data-section="benchmarks" data-label="04 // Telemetry"><span></span></a>
+        <a href="#process" class="chapter-pip" data-section="process" data-label="05 // Craft"><span></span></a>
+        <a href="#experience" class="chapter-pip" data-section="experience" data-label="06 // Experience"><span></span></a>
+        <a href="#education" class="chapter-pip" data-section="education" data-label="07 // Education"><span></span></a>
+        <a href="#connect" class="chapter-pip" data-section="connect" data-label="08 // Connect"><span></span></a>
+    </aside>
+
+    <!-- Floating Glass Navigation -->
     <header class="nav-bar" id="navbar">
         <a class="brand" href="#home" aria-label="Ajmal Kx home">
             <span class="brand-mark">AK</span>
@@ -39,6 +71,7 @@
             <ul id="nav-list">
                 <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
+                <li><a href="#skills">Arsenal</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#education">Education</a></li>
@@ -46,73 +79,105 @@
             </ul>
         </nav>
 
-        <a class="nav-cta magnetic" href="#projects">
-            <span>View Projects</span>
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </a>
+        <div class="nav-actions">
+            <button class="cmd-trigger magnetic" id="cmd-trigger" type="button" aria-label="Open command palette" title="Command Palette (Ctrl+K)">
+                <i class="fa-solid fa-terminal"></i>
+                <span>Menu</span>
+                <kbd>⌘K</kbd>
+            </button>
 
-        <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Switch to light theme">
-            <span class="theme-toggle-sr">Switch theme</span>
-            <i class="fa-solid fa-sun" aria-hidden="true"></i>
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-        </button>
+            <a class="nav-cta magnetic" href="#projects">
+                <span>View Projects</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
 
-        <button class="menu-icon" id="menu-icon" type="button" aria-label="Open navigation" aria-controls="nav-list" aria-expanded="false">
-            <span></span><span></span>
-        </button>
+            <button class="theme-toggle magnetic" id="theme-toggle" type="button" aria-label="Switch to light theme">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+
+            <button class="menu-icon" id="menu-icon" type="button" aria-label="Open navigation" aria-controls="nav-list" aria-expanded="false">
+                <span></span><span></span>
+            </button>
+        </div>
     </header>
 
     <main>
+        <!-- HERO SECTION -->
         <section id="home" class="hero-section">
-            <div class="hero-light hero-light-one" aria-hidden="true"></div>
-            <div class="hero-light hero-light-two" aria-hidden="true"></div>
+            <div class="hero-aurora hero-aurora-one" aria-hidden="true"></div>
+            <div class="hero-aurora hero-aurora-two" aria-hidden="true"></div>
+            <div class="hero-perspective-grid" aria-hidden="true"></div>
 
             <div class="hero-container">
-                <div class="hero-copy reveal">
-                    <div class="eyebrow">
-                        <span class="status-dot"></span>
-                        Building things that matter to the world
+                <div class="hero-copy">
+                    <div class="hero-telemetry reveal">
+                        <div class="eyebrow">
+                            <span class="status-dot"></span>
+                            Building things that matter to the world
+                        </div>
+                        <div class="telemetry-chip">
+                            <span class="rec-dot"></span>
+                            <span>KERALA, IN</span>
+                            <span class="telemetry-sep">•</span>
+                            <time id="ist-clock" aria-label="Local time in Kerala, India">--:-- IST</time>
+                        </div>
                     </div>
 
-                    <h1>
-                        I build digital
-                        <span class="gradient-text">experiences</span>
-                        that feel alive.
+                    <h1 class="hero-title reveal" data-delay="80">
+                        <span class="line-wrap"><span class="line-inner">I craft digital</span></span>
+                        <span class="line-wrap"><span class="line-inner"><em class="serif-accent">experiences</em> that</span></span>
+                        <span class="line-wrap"><span class="line-inner">feel <span class="gold-gradient">cinema-alive.</span></span></span>
                     </h1>
 
-                    <p class="hero-intro">
+                    <p class="hero-intro reveal" data-delay="160">
                         Hi, I’m <strong>Ajmal Kx</strong> — a Computer Science student and developer focused on modern websites, interactive interfaces, and practical software built with clean code.
                     </p>
 
-                    <div class="hero-actions">
+                    <div class="hero-actions reveal" data-delay="220">
                         <a href="#projects" class="button button-primary magnetic">
-                            <span>View Projects</span>
+                            <span>Explore Reel &amp; Projects</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
                         <a href="#connect" class="button button-ghost magnetic">
-                            Let’s connect
+                            <span>Let’s connect</span>
+                            <i class="fa-regular fa-paper-plane"></i>
                         </a>
+                        <button type="button" class="button button-outline magnetic" id="open-dossier-btn">
+                            <i class="fa-regular fa-id-card"></i>
+                            <span>Spec Sheet</span>
+                        </button>
                     </div>
 
-                    <div class="hero-meta">
-                        <div>
-                            <strong data-count="6">0</strong><span>+</span>
-                            <small>successful projects</small>
+                    <div class="hero-meta reveal" data-delay="280">
+                        <div class="meta-stat">
+                            <div class="meta-number"><strong data-count="7">0</strong><span>+</span></div>
+                            <small>Successful projects</small>
                         </div>
-                        <div>
-                            <strong data-count="7">0</strong><span>+</span>
-                            <small>Languages known</small>
+                        <div class="meta-stat">
+                            <div class="meta-number"><strong data-count="8">0</strong><span>+</span></div>
+                            <small>Core technologies</small>
                         </div>
-                        <div>
-                            <strong data-count="100">0</strong><span>%</span>
+                        <div class="meta-stat">
+                            <div class="meta-number"><strong data-count="1417">0</strong><span>+</span></div>
+                            <small>Tests indexed live</small>
+                        </div>
+                        <div class="meta-stat">
+                            <div class="meta-number"><strong data-count="100">0</strong><span>%</span></div>
                             <small>Curiosity driven</small>
                         </div>
                     </div>
 
-                    <div class="social-links" aria-label="Social links">
-                        <a href="https://github.com/ajmal-blit" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://www.instagram.com/ajmal.kx" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="mailto:ajmalnt4@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                    <div class="hero-social-row reveal" data-delay="320">
+                        <div class="social-links" aria-label="Social links">
+                            <a href="https://github.com/ajmal-blit" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                            <a href="https://www.instagram.com/ajmal.kx" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="mailto:ajmalnt4@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+                        </div>
+                        <button type="button" class="copy-email-pill" id="hero-copy-email">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>ajmalnt4@gmail.com</span>
+                        </button>
                     </div>
                 </div>
 
@@ -121,259 +186,810 @@
                         <div class="portrait-halo"></div>
                         <div class="orbit orbit-one"><span></span></div>
                         <div class="orbit orbit-two"><span></span></div>
-                        <div class="portrait-frame">
-                            <picture>
-                                <source srcset="assets/main-img.jpeg" type="image/jpeg">
-                                <img src="assets/main-img.jpeg" alt="Ajmal Kx" class="profile-img" width="313" height="381">
-                            </picture>
-                            <div class="portrait-shine"></div>
+
+                        <div class="viewfinder-frame">
+                            <span class="vf-corner vf-tl"></span>
+                            <span class="vf-corner vf-tr"></span>
+                            <span class="vf-corner vf-bl"></span>
+                            <span class="vf-corner vf-br"></span>
+                            <div class="vf-hud-top">
+                                <span>CAM A // 35MM</span>
+                                <span>F/1.4 • RAW</span>
+                            </div>
+
+                            <div class="portrait-frame">
+                                <img src="assets/main-img.jpeg" alt="Ajmal Kx portrait" class="profile-img" width="313" height="381">
+                                <div class="portrait-shine"></div>
+                            </div>
+
+                            <div class="vf-hud-bottom">
+                                <span>AJMAL KX</span>
+                                <span>BSc CS • DEV</span>
+                            </div>
                         </div>
+
                         <div class="floating-badge badge-code">
                             <i class="fa-solid fa-code"></i>
-                            <span>Creative Developer</span>
+                            <div>
+                                <strong>Creative Developer</strong>
+                                <small>UI • Logic • Systems</small>
+                            </div>
                         </div>
                         <div class="floating-badge badge-location">
                             <i class="fa-solid fa-location-dot"></i>
-                            <span>Kerala, India</span>
+                            <div>
+                                <strong>Kerala, India</strong>
+                                <small>Malappuram • GMT+5:30</small>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
-                <span>Scroll to discover</span>
+                <span class="scroll-mouse"><span></span></span>
+                <span>Scroll to enter the cut</span>
                 <i class="fa-solid fa-arrow-down-long"></i>
             </a>
         </section>
 
+        <!-- KINETIC CINEMA MARQUEE -->
+        <div class="marquee-band" aria-hidden="true">
+            <div class="marquee-track">
+                <span>MODERN WEB ARCHITECTURE</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>DIAGNOSTIC BILLING ENGINES</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>FIREBASE REALTIME PORTALS</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>MOTION-DRIVEN INTERFACES</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>PYTHON • C • C++ LOGIC</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>SEO &amp; PWA PERFORMANCE</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>MODERN WEB ARCHITECTURE</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>DIAGNOSTIC BILLING ENGINES</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>FIREBASE REALTIME PORTALS</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>MOTION-DRIVEN INTERFACES</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>PYTHON • C • C++ LOGIC</span>
+                <i class="fa-solid fa-diamond"></i>
+                <span>SEO &amp; PWA PERFORMANCE</span>
+                <i class="fa-solid fa-diamond"></i>
+            </div>
+        </div>
+
+        <!-- SECTION 01: ABOUT & DOSSIER -->
         <section id="about" class="section about-section">
             <div class="section-shell">
-                <div class="section-label reveal"><span>01</span> About</div>
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>01</span> Developer Dossier</div>
+                    <span class="section-code">SCENE 01 // BIO &amp; PILLARS</span>
+                </div>
+
                 <div class="about-grid">
                     <div class="about-copy reveal">
                         <p class="section-kicker">Who I am</p>
-                        <h2>Turning ideas into polished, purposeful products.</h2>
-                        <p>
+                        <h2>Turning ideas into <em class="serif-accent">polished,</em> purposeful products.</h2>
+                        <p class="lead-paragraph">
                             I am a dedicated developer with a strong foundation in modern web technologies and core programming principles. I enjoy transforming ideas into responsive, visually engaging interfaces while keeping performance, usability, and clean structure at the center.
                         </p>
                         <p>
                             Alongside frontend development, I solve programming challenges using Python, C, and C++. As a BSc Computer Science student, I am continuously learning, experimenting, and improving the quality of every project I create.
                         </p>
-                        <a class="text-link" href="#connect">Start a conversation <i class="fa-solid fa-arrow-right"></i></a>
-                    </div>
 
-                    <div class="skill-panel reveal" data-delay="120">
-                        <div class="skill-panel-head">
-                            <span>Languages known</span>
-                            <small>Always Learning</small>
-                        </div>
-                        <div class="skills-grid">
-                            <article class="skill-card"><i class="devicon-html5-plain"></i><span>HTML5</span></article>
-                            <article class="skill-card"><i class="devicon-css3-plain"></i><span>CSS3</span></article>
-                            <article class="skill-card"><i class="devicon-javascript-plain"></i><span>JavaScript</span></article>
-                            <article class="skill-card"><i class="devicon-python-plain"></i><span>Python</span></article>
-                            <article class="skill-card"><i class="devicon-c-plain"></i><span>C</span></article>
-                            <article class="skill-card"><i class="devicon-cplusplus-plain"></i><span>C++</span></article>
-                            <article class="skill-card"><i class="devicon-mysql-plain"></i><span>MySQL</span></article>
-                            <article class="skill-card"><i class="devicon-git-plain"></i><span>Git</span></article>
+                        <div class="dossier-actions">
+                            <a class="text-link" href="#connect">
+                                Start a conversation <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <button type="button" class="pill-action" id="about-dossier-trigger">
+                                <i class="fa-solid fa-file-lines"></i> View Full Developer Dossier
+                            </button>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <section id="projects" class="section projects-section">
-            <div class="section-shell">
-                <div class="section-label reveal"><span>02</span> Projects</div>
-                <div class="section-heading reveal">
-                    <div>
-                        <p class="section-kicker">Projects Completed</p>
-                        <h2>Built to be useful.<br>Designed to be remembered.</h2>
-                    </div>
-                </div>
-
-                <div class="projects-grid">
-                    <article class="project-card reveal tilt-card">
-                        <a class="project-image" href="https://bridge-for-better-health.netlify.app/" target="_blank" rel="noreferrer" aria-label="Open Medical Lab Website">
-                            <img src="assets/project-1.png" alt="Medical Lab Website preview">
-                            <picture>
-                                <source srcset="assets/project-1.webp" type="image/webp">
-                                <img src="assets/project-1.png" alt="Medical Lab Website preview" loading="lazy" width="566" height="354">
-                            </picture>
-                            <span class="project-number">01</span>
-                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                        </a>
-                        <div class="project-content">
-                            <div class="project-tags"><span>Healthcare</span><span>Responsive UI</span><span>Html5</span><span>css3</span><span>javascript</span><span>email automation</span></div>
-                            <h3>Medical Lab Website</h3>
-                            <p>A modern laboratory website with service information, patient-focused navigation, appointment flows, and a responsive visual system.</p>
-                            <a href="https://bridge-for-better-health.netlify.app/" target="_blank" rel="noreferrer">View live project <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal tilt-card" data-delay="100">
-                        <a class="project-image" href="https://computer-science-main.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Department Student Portal">
-                            <img src="assets/project-2.png" alt="Department Student Portal preview">
-                            <picture>
-                                <source srcset="assets/project-2.webp" type="image/webp">
-                                <img src="assets/project-2.png" alt="Department Student Portal preview" loading="lazy" width="566" height="354">
-                            </picture>
-                            <span class="project-number">02</span>
-                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                        </a>
-                        <div class="project-content">
-                            <div class="project-tags"><span>Education</span><span>Student Portal</span><span>responsive ui</span><span>Html5</span><span>css3</span><span>javascript</span><span>firebase database</span><span>firebase authentication</span><span>realtime database </span><span>google analytics</span><span>google search engine optimization</span><span>google indexed</span><span>xss proof</span></div>
-                            <h3>Department Student Portal</h3>
-                            <p>A department platform bringing student insights, resources, dashboards, announcements, and forum features into one experience.</p>
-                            <a href="https://computer-science-main.vercel.app/" target="_blank" rel="noreferrer">View live project <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal tilt-card">
-                        <a class="project-image" href="https://ajmalkx-bit.github.io/Personal-Portfolio-x/" target="_blank" rel="noreferrer" aria-label="Open Portfolio Website">
-                            <img src="assets/project-3.png" alt="Portfolio Website preview">
-                            <picture>
-                                <source srcset="assets/project-3.webp" type="image/webp">
-                                <img src="assets/project-3.png" alt="Portfolio Website preview" loading="lazy" width="566" height="354">
-                            </picture>
-                            <span class="project-number">03</span>
-                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                        </a>
-                        <div class="project-content">
-                            <div class="project-tags"><span>Portfolio</span><span>Motion Design</span><span>responsive ui</span><span>Html5</span><span>css3</span><span>javascript</span><span>Adaptive design</span></div>
-                            <h3>Personal Portfolio — I</h3>
-                            <p>A dark, minimal portfolio focused on smooth movement, responsive layouts, clear hierarchy, and a memorable personal identity.</p>
-                            <a href="https://ajmalkx-bit.github.io/Personal-Portfolio-x/" target="_blank" rel="noreferrer">View live project <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal tilt-card" data-delay="100">
-                        <a class="project-image" href="https://anime-verse-home.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Anime Recommendation System">
-                            <img src="assets/project-4.png" alt="Anime Recommendation System preview">
-                            <picture>
-                                <source srcset="assets/project-4.webp" type="image/webp">
-                                <img src="assets/project-4.png" alt="Anime Recommendation System preview" loading="lazy" width="566" height="354">
-                            </picture>
-                            <span class="project-number">04</span>
-                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                        </a>
-                        <div class="project-content">
-                            <div class="project-tags"><span>Entertainment</span><span>Discovery UI</span><span>responsive ui</span><span>Html5</span><span>css3</span><span>javascript</span><span>adaptive design</span></div>
-                            <h3>Anime Recommendation System</h3>
-                            <p>An anime discovery portal for browsing titles, genres, ratings, popular characters, and recommendations through an engaging interface.</p>
-                            <a href="https://anime-verse-home.vercel.app/" target="_blank" rel="noreferrer">View live project <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal tilt-card" data-delay="100">
-                        <a class="project-image" href="https://lorenza-store.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Lorenza Store">
-                            <img src="assets/project-5.png" alt="Lorenza Store Preview">
-                            <picture>
-                                <source srcset="assets/project-5.webp" type="image/webp">
-                                <img src="assets/project-5.png" alt="Lorenza Store preview" loading="lazy" width="566" height="354">
-                            </picture>
-                            <span class="project-number">05</span>
-                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                        </a>
-                        <div class="project-content">
-                            <div class="project-tags"><span>E Commerce</span><span>Start Up</span><span>Innovation</span><span>Product Based</span><span>responsive ui</span><span>Html5</span><span>css3</span><span>javascript</span><span>adaptive design</span></div>
-                            <h3>Lorenza Store Website</h3>
-                            <p>E Commerce Store Website For Lorenza Startup, With Features Like Online Order System And Product Adding Section With A password Protected Login System (Only Verified Emails Are Allowed To Login), When A Customer Click Order Now For A Product The User Is Redirected To Whatsapp With Product Info.</p>
-                            <a href="https://lorenza-store.vercel.app/" target="_blank" rel="noreferrer">View live project <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-
-                    <article class="project-card reveal tilt-card" data-delay="100">
-                        <a class="project-image" href="https://encore-flex.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Utility Tracker">
-                            <img src="assets/project-6.png" alt="Utility Tracker Preview">
-                            <picture>
-                                <source srcset="assets/project-6.webp" type="image/webp">
-                                <img src="assets/project-6.png" alt="Utility Tracker preview" loading="lazy" width="566" height="354">
-                            </picture>
-                            <span class="project-number">06</span>
-                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-                        </a>
-                        <div class="project-content">
-                            <div class="project-tags"><span>Utility</span><span>Expense Tracker</span><span>Self Improvement</span><span>Todo List</span><span>responsive ui</span><span>Html5</span><span>css3</span><span>javascript</span><span>adaptive design</span></div>
-                            <h3>Web Based Utility Tracker</h3>
-                            <p>Utility Tracker Is A Well Structured Web Based App That More Like A Personal Assistant, You Can Add Todo List, Track Daily Expenses, Schedule Upcoming Tasks, Focus Time, Little Scratchpad.Watch The Yourself Improved Through Utility Tracker.</p>
-                            <a href="https://encore-flex.vercel.app/" target="_blank" rel="noreferrer">View live project <i class="fa-solid fa-arrow-right"></i></a>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="section timeline-section">
-            <div class="section-shell">
-                <div class="section-label reveal"><span>03</span> Experience</div>
-                <div class="timeline-layout">
-                    <div class="timeline-intro reveal">
-                        <p class="section-kicker">Real-world experience</p>
-                        <h2>Learning by building and contributing.</h2>
-                        <p>Practical work has helped me understand responsibility, accuracy, communication, and the importance of consistent digital presence.</p>
-                    </div>
-                    <div class="cinematic-timeline reveal" data-delay="120">
-                        <article class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-date">6 months & counting</div>
-                            <h3>Social Media & Data Entry</h3>
-                            <h4>Bridge for Better Health</h4>
-                            <p>Managed social media accounts, maintained online presence, and completed detailed data-entry work with a focus on accurate, organized records.</p>
+                    <div class="pillars-grid reveal" data-delay="120">
+                        <article class="pillar-card spotlight-card">
+                            <span class="pillar-num">P-01</span>
+                            <div class="pillar-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                            <h3>Cinematic UI &amp; Motion</h3>
+                            <p>Responsive layouts, tactile micro-interactions, dark/light theme systems, and smooth GPU-accelerated animations.</p>
+                        </article>
+                        <article class="pillar-card spotlight-card">
+                            <span class="pillar-num">P-02</span>
+                            <div class="pillar-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3>Realtime &amp; Auth Systems</h3>
+                            <p>Firebase authentication, realtime databases, XSS-hardened interfaces, SEO indexing, and PWA client architectures.</p>
+                        </article>
+                        <article class="pillar-card spotlight-card">
+                            <span class="pillar-num">P-03</span>
+                            <div class="pillar-icon"><i class="fa-solid fa-microchip"></i></div>
+                            <h3>Algorithmic Foundations</h3>
+                            <p>Structured problem solving across Python, C, C++, and relational database design with MySQL.</p>
+                        </article>
+                        <article class="pillar-card spotlight-card">
+                            <span class="pillar-num">P-04</span>
+                            <div class="pillar-icon"><i class="fa-solid fa-calculator"></i></div>
+                            <h3>Domain &amp; Billing Utility</h3>
+                            <p>Combining Computer Science with computerized financial accounting to build practical diagnostic billing &amp; commerce tools.</p>
                         </article>
                     </div>
                 </div>
             </div>
         </section>
 
+        <!-- SECTION 02: TECHNICAL ARSENAL -->
+        <section id="skills" class="section skills-section">
+            <div class="section-shell">
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>02</span> Technical Arsenal</div>
+                    <span class="section-code">SCENE 02 // STACK &amp; CAPABILITIES</span>
+                </div>
+
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="section-kicker">Languages &amp; Tools</p>
+                        <h2>Precision <em class="serif-accent">engineering</em> across the stack.</h2>
+                    </div>
+                    <div class="filter-pills" id="skill-filters" role="tablist" aria-label="Filter technical skills">
+                        <button type="button" class="filter-pill active" data-skill-filter="all">All Stack (12)</button>
+                        <button type="button" class="filter-pill" data-skill-filter="frontend">Frontend &amp; UI</button>
+                        <button type="button" class="filter-pill" data-skill-filter="core">Core Languages</button>
+                        <button type="button" class="filter-pill" data-skill-filter="platform">Cloud, DB &amp; Ops</button>
+                    </div>
+                </div>
+
+                <div class="arsenal-grid" id="arsenal-grid">
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="frontend">
+                        <div class="arsenal-top">
+                            <i class="devicon-html5-plain"></i>
+                            <span class="arsenal-badge">Frontend</span>
+                        </div>
+                        <h3>HTML5</h3>
+                        <p>Semantic architecture, accessible markup, SEO meta structures &amp; responsive media.</p>
+                        <div class="arsenal-meter"><span style="--level: 95%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="frontend">
+                        <div class="arsenal-top">
+                            <i class="devicon-css3-plain"></i>
+                            <span class="arsenal-badge">Styling</span>
+                        </div>
+                        <h3>CSS3</h3>
+                        <p>Custom properties, Grid/Flexbox choreography, glassmorphism &amp; dual-theme systems.</p>
+                        <div class="arsenal-meter"><span style="--level: 94%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="frontend core">
+                        <div class="arsenal-top">
+                            <i class="devicon-javascript-plain"></i>
+                            <span class="arsenal-badge">Interactive</span>
+                        </div>
+                        <h3>JavaScript</h3>
+                        <p>State engines, LocalStorage persistence, dynamic filtering, Canvas &amp; DOM APIs.</p>
+                        <div class="arsenal-meter"><span style="--level: 90%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="core">
+                        <div class="arsenal-top">
+                            <i class="devicon-python-plain"></i>
+                            <span class="arsenal-badge">Language</span>
+                        </div>
+                        <h3>Python</h3>
+                        <p>Algorithmic problem solving, clean scripting, automation &amp; data processing.</p>
+                        <div class="arsenal-meter"><span style="--level: 84%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="core">
+                        <div class="arsenal-top">
+                            <i class="devicon-c-plain"></i>
+                            <span class="arsenal-badge">Systems</span>
+                        </div>
+                        <h3>C</h3>
+                        <p>Memory fundamentals, pointers, structured algorithms &amp; academic CS problem sets.</p>
+                        <div class="arsenal-meter"><span style="--level: 82%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="core">
+                        <div class="arsenal-top">
+                            <i class="devicon-cplusplus-plain"></i>
+                            <span class="arsenal-badge">OOP</span>
+                        </div>
+                        <h3>C++</h3>
+                        <p>Object-oriented structures, STL problem solving &amp; computational logic.</p>
+                        <div class="arsenal-meter"><span style="--level: 80%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="platform">
+                        <div class="arsenal-top">
+                            <i class="devicon-mysql-plain"></i>
+                            <span class="arsenal-badge">Database</span>
+                        </div>
+                        <h3>MySQL</h3>
+                        <p>Relational schema modeling, structured queries &amp; accurate record management.</p>
+                        <div class="arsenal-meter"><span style="--level: 82%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="platform">
+                        <div class="arsenal-top">
+                            <i class="devicon-git-plain"></i>
+                            <span class="arsenal-badge">Workflow</span>
+                        </div>
+                        <h3>Git</h3>
+                        <p>Version control, repository branching &amp; continuous deployment workflows.</p>
+                        <div class="arsenal-meter"><span style="--level: 88%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="platform">
+                        <div class="arsenal-top">
+                            <i class="devicon-firebase-plain"></i>
+                            <span class="arsenal-badge">Cloud</span>
+                        </div>
+                        <h3>Firebase</h3>
+                        <p>Realtime Database, Firebase Auth &amp; XSS-hardened student portal workflows.</p>
+                        <div class="arsenal-meter"><span style="--level: 85%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="frontend platform">
+                        <div class="arsenal-top">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            <span class="arsenal-badge">Growth</span>
+                        </div>
+                        <h3>SEO &amp; Analytics</h3>
+                        <p>Google Search indexing, sitemaps, Analytics instrumentation &amp; structured metadata.</p>
+                        <div class="arsenal-meter"><span style="--level: 86%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="frontend platform">
+                        <div class="arsenal-top">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span class="arsenal-badge">Resilience</span>
+                        </div>
+                        <h3>PWA &amp; Storage</h3>
+                        <p>Service workers, offline manifests &amp; instant client-side LocalStorage catalogs.</p>
+                        <div class="arsenal-meter"><span style="--level: 85%"></span></div>
+                    </article>
+
+                    <article class="arsenal-card spotlight-card reveal" data-skill-cat="platform">
+                        <div class="arsenal-top">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span class="arsenal-badge">Deploy</span>
+                        </div>
+                        <h3>Vercel &amp; Netlify</h3>
+                        <p>Zero-downtime production hosting for 7+ live web applications &amp; portals.</p>
+                        <div class="arsenal-meter"><span style="--level: 92%"></span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 03: SELECTED WORKS / CINEMA SHOWCASE -->
+        <section id="projects" class="section projects-section">
+            <div class="section-shell">
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>03</span> Selected Works</div>
+                    <span class="section-code">SCENE 03 // 07 PRODUCTION REELS</span>
+                </div>
+
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="section-kicker">Projects Completed</p>
+                        <h2>Built to be useful.<br>Designed to be <em class="serif-accent">remembered.</em></h2>
+                    </div>
+                    <p>Every project solves a real problem — from diagnostic billing calculators handling 1,417+ tests to Firebase-powered academic portals and startup storefronts.</p>
+                </div>
+
+                <!-- Project Filter Bar -->
+                <div class="projects-toolbar reveal">
+                    <div class="filter-pills" id="project-filters" role="tablist" aria-label="Filter projects by category">
+                        <button type="button" class="filter-pill active" data-project-filter="all">All Releases (07)</button>
+                        <button type="button" class="filter-pill" data-project-filter="healthcare">Healthcare &amp; Billing</button>
+                        <button type="button" class="filter-pill" data-project-filter="platform">Platforms &amp; EdTech</button>
+                        <button type="button" class="filter-pill" data-project-filter="commerce">Commerce &amp; Utility</button>
+                        <button type="button" class="filter-pill" data-project-filter="creative">Creative &amp; Discovery</button>
+                    </div>
+                    <span class="project-count-indicator" id="project-count-indicator">Showing 07 of 07 builds</span>
+                </div>
+
+                <!-- Featured New Release Spotlight: Thyrocare Billing -->
+                <article class="featured-project spotlight-card reveal" data-category="healthcare" data-project-id="thyrocare">
+                    <div class="featured-media">
+                        <a href="https://thyrocare-bill.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Thyrocare Quick Test Billing &amp; Amount Calculator">
+                            <img src="assets/project-7.png" alt="Thyrocare Quick Test Billing &amp; Amount Calculator preview" loading="lazy">
+                        </a>
+                        <span class="featured-pill"><i class="fa-solid fa-star"></i> NEW RELEASE // 07</span>
+                        <span class="project-number">07</span>
+                    </div>
+
+                    <div class="featured-body">
+                        <div class="project-meta-row">
+                            <span class="project-domain">Healthcare Diagnostics • Billing Engine</span>
+                            <span class="live-status"><span class="live-dot"></span> Live on Vercel</span>
+                        </div>
+                        <h3>Thyrocare Quick Test Billing &amp; Amount Calculator</h3>
+                        <p>
+                            A high-speed diagnostic billing workspace engineered for rapid test lookup, multi-item cart calculation, and instant net-amount quoting across <strong>1,417 Thyrocare tests &amp; packages</strong>. Features instant search by test name or Thyrocare code, category tabs, Fixed (₹) &amp; Percentage (%) discount calculation, custom unlisted test entry, one-click amount copy, and a Manage Rates editor persisted in <code>localStorage</code>.
+                        </p>
+
+                        <div class="featured-metrics">
+                            <div>
+                                <strong>1,417</strong>
+                                <small>Total Tests</small>
+                            </div>
+                            <div>
+                                <strong>291 / 87</strong>
+                                <small>Packages / Profiles</small>
+                            </div>
+                            <div>
+                                <strong>595 / 444</strong>
+                                <small>Single / Outlab</small>
+                            </div>
+                            <div>
+                                <strong>₹ / %</strong>
+                                <small>Live Discounts</small>
+                            </div>
+                        </div>
+
+                        <div class="project-tags">
+                            <span>Healthcare Billing</span>
+                            <span>1,417+ Tests</span>
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>LocalStorage Engine</span>
+                            <span>Custom Rates Modal</span>
+                        </div>
+
+                        <div class="project-actions">
+                            <a href="https://thyrocare-bill.vercel.app/" target="_blank" rel="noreferrer" class="button button-primary magnetic">
+                                <span>Launch Live App</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                            <button type="button" class="button button-ghost inspect-case-btn" data-case="thyrocare">
+                                <i class="fa-solid fa-layer-group"></i>
+                                <span>Inspect Architecture</span>
+                            </button>
+                            <a href="https://github.com/ajmal-blit/thyrocare" target="_blank" rel="noreferrer" class="icon-link-btn" aria-label="View Thyrocare repository on GitHub">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Remaining 6 Projects Grid -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- 01 Medical Lab Website -->
+                    <article class="project-card spotlight-card reveal tilt-card" data-category="healthcare" data-project-id="medical-lab">
+                        <a class="project-image" href="https://bridge-for-better-health.netlify.app/" target="_blank" rel="noreferrer" aria-label="Open Medical Lab Website">
+                            <img src="assets/project-1.png" alt="Medical Lab Website preview" loading="lazy" width="566" height="354">
+                            <span class="project-number">01</span>
+                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span>Healthcare</span><span>Responsive UI</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Email Automation</span>
+                            </div>
+                            <h3>Medical Lab Website</h3>
+                            <p>A modern laboratory website with service information, patient-focused navigation, appointment flows, and a responsive visual system.</p>
+                            <div class="card-footer-actions">
+                                <a href="https://bridge-for-better-health.netlify.app/" target="_blank" rel="noreferrer" class="card-live-link">
+                                    View live project <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <div class="card-mini-btns">
+                                    <button type="button" class="mini-inspect-btn inspect-case-btn" data-case="medical-lab" aria-label="Inspect Medical Lab Website case study">
+                                        <i class="fa-solid fa-expand"></i> Case Study
+                                    </button>
+                                    <a href="https://github.com/ajmal-blit/bridge-for-better-health" target="_blank" rel="noreferrer" aria-label="Medical Lab GitHub repo">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 02 Department Student Portal -->
+                    <article class="project-card spotlight-card reveal tilt-card" data-category="platform" data-project-id="student-portal" data-delay="80">
+                        <a class="project-image" href="https://computer-science-main.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Department Student Portal">
+                            <img src="assets/project-2.png" alt="Department Student Portal preview" loading="lazy" width="566" height="354">
+                            <span class="project-number">02</span>
+                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span>Education</span><span>Student Portal</span><span>Firebase Auth</span><span>Realtime DB</span><span>Google Analytics</span><span>SEO Indexed</span><span>XSS Proof</span>
+                            </div>
+                            <h3>Department Student Portal</h3>
+                            <p>A department platform bringing student insights, resources, dashboards, announcements, and forum features into one experience.</p>
+                            <div class="card-footer-actions">
+                                <a href="https://computer-science-main.vercel.app/" target="_blank" rel="noreferrer" class="card-live-link">
+                                    View live project <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <div class="card-mini-btns">
+                                    <button type="button" class="mini-inspect-btn inspect-case-btn" data-case="student-portal" aria-label="Inspect Department Student Portal case study">
+                                        <i class="fa-solid fa-expand"></i> Case Study
+                                    </button>
+                                    <a href="https://github.com/ajmal-blit/computer-science-main" target="_blank" rel="noreferrer" aria-label="Student Portal GitHub repo">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 03 Personal Portfolio — I -->
+                    <article class="project-card spotlight-card reveal tilt-card" data-category="creative" data-project-id="portfolio-1">
+                        <a class="project-image" href="https://ajmalkx-bit.github.io/Personal-Portfolio-x/" target="_blank" rel="noreferrer" aria-label="Open Personal Portfolio — I">
+                            <img src="assets/project-3.png" alt="Portfolio Website preview" loading="lazy" width="566" height="354">
+                            <span class="project-number">03</span>
+                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span>Portfolio</span><span>Motion Design</span><span>Responsive UI</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Adaptive Design</span>
+                            </div>
+                            <h3>Personal Portfolio — I</h3>
+                            <p>A dark, minimal portfolio focused on smooth movement, responsive layouts, clear hierarchy, and a memorable personal identity.</p>
+                            <div class="card-footer-actions">
+                                <a href="https://ajmalkx-bit.github.io/Personal-Portfolio-x/" target="_blank" rel="noreferrer" class="card-live-link">
+                                    View live project <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <div class="card-mini-btns">
+                                    <button type="button" class="mini-inspect-btn inspect-case-btn" data-case="portfolio-1" aria-label="Inspect Personal Portfolio I case study">
+                                        <i class="fa-solid fa-expand"></i> Case Study
+                                    </button>
+                                    <a href="https://github.com/Ajmalkx-bit/Personal-Portfolio-x" target="_blank" rel="noreferrer" aria-label="Personal Portfolio I GitHub repo">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 04 Anime Recommendation System -->
+                    <article class="project-card spotlight-card reveal tilt-card" data-category="creative" data-project-id="anime-verse" data-delay="80">
+                        <a class="project-image" href="https://anime-verse-home.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Anime Recommendation System">
+                            <img src="assets/project-4.png" alt="Anime Recommendation System preview" loading="lazy" width="566" height="354">
+                            <span class="project-number">04</span>
+                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span>Entertainment</span><span>Discovery UI</span><span>Responsive UI</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Adaptive Design</span>
+                            </div>
+                            <h3>Anime Recommendation System</h3>
+                            <p>An anime discovery portal for browsing titles, genres, ratings, popular characters, and recommendations through an engaging interface.</p>
+                            <div class="card-footer-actions">
+                                <a href="https://anime-verse-home.vercel.app/" target="_blank" rel="noreferrer" class="card-live-link">
+                                    View live project <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <div class="card-mini-btns">
+                                    <button type="button" class="mini-inspect-btn inspect-case-btn" data-case="anime-verse" aria-label="Inspect Anime Recommendation System case study">
+                                        <i class="fa-solid fa-expand"></i> Case Study
+                                    </button>
+                                    <a href="https://github.com/ajmal-blit/anime-verse" target="_blank" rel="noreferrer" aria-label="Anime Verse GitHub repo">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 05 Lorenza Store Website -->
+                    <article class="project-card spotlight-card reveal tilt-card" data-category="commerce" data-project-id="lorenza">
+                        <a class="project-image" href="https://lorenza-store.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Lorenza Store Website">
+                            <img src="assets/project-5.png" alt="Lorenza Store Preview" loading="lazy" width="566" height="354">
+                            <span class="project-number">05</span>
+                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span>E Commerce</span><span>Startup</span><span>Verified Login</span><span>WhatsApp Order</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                            </div>
+                            <h3>Lorenza Store Website</h3>
+                            <p>E-Commerce Store Website for Lorenza Startup, featuring an online order system and product adding section with password-protected login (only verified emails allowed), redirecting customers to WhatsApp with product info on order.</p>
+                            <div class="card-footer-actions">
+                                <a href="https://lorenza-store.vercel.app/" target="_blank" rel="noreferrer" class="card-live-link">
+                                    View live project <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <div class="card-mini-btns">
+                                    <button type="button" class="mini-inspect-btn inspect-case-btn" data-case="lorenza" aria-label="Inspect Lorenza Store case study">
+                                        <i class="fa-solid fa-expand"></i> Case Study
+                                    </button>
+                                    <a href="https://github.com/ajmal-blit/lorenza-store" target="_blank" rel="noreferrer" aria-label="Lorenza Store GitHub repo">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- 06 Web Based Utility Tracker -->
+                    <article class="project-card spotlight-card reveal tilt-card" data-category="commerce" data-project-id="utility-tracker" data-delay="80">
+                        <a class="project-image" href="https://encore-flex.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open Web Based Utility Tracker">
+                            <img src="assets/project-6.png" alt="Utility Tracker Preview" loading="lazy" width="566" height="354">
+                            <span class="project-number">06</span>
+                            <span class="project-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </a>
+                        <div class="project-content">
+                            <div class="project-tags">
+                                <span>Utility</span><span>Expense Tracker</span><span>Self Improvement</span><span>Todo List</span><span>Focus Timer</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                            </div>
+                            <h3>Web Based Utility Tracker</h3>
+                            <p>Utility Tracker is a well-structured web-based personal assistant where you can manage todo lists, track daily expenses, schedule upcoming tasks, run focus time sessions, and jot notes in a scratchpad to watch yourself improve.</p>
+                            <div class="card-footer-actions">
+                                <a href="https://encore-flex.vercel.app/" target="_blank" rel="noreferrer" class="card-live-link">
+                                    View live project <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <div class="card-mini-btns">
+                                    <button type="button" class="mini-inspect-btn inspect-case-btn" data-case="utility-tracker" aria-label="Inspect Utility Tracker case study">
+                                        <i class="fa-solid fa-expand"></i> Case Study
+                                    </button>
+                                    <a href="https://github.com/ajmal-blit/Daily-Utility" target="_blank" rel="noreferrer" aria-label="Utility Tracker GitHub repo">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 04: ENGINEERING TELEMETRY & BENCHMARKS -->
+        <section id="benchmarks" class="section benchmarks-section">
+            <div class="section-shell">
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>04</span> Telemetry &amp; Impact</div>
+                    <span class="section-code">SCENE 04 // VERIFIED NUMBERS</span>
+                </div>
+
+                <div class="bento-telemetry">
+                    <article class="bento-card bento-wide spotlight-card reveal">
+                        <span class="bento-tag">FLAGSHIP CATALOG ENGINE</span>
+                        <div class="bento-big-stat">
+                            <strong data-count="1417">0</strong>
+                            <span>Diagnostic Tests &amp; Packages</span>
+                        </div>
+                        <p>Indexed inside the Thyrocare Quick Test Billing Calculator across 291 Packages, 87 Profiles, 595 Single Tests, and 444 Outlab Tests with instant code lookup and custom rate overrides.</p>
+                        <div class="catalog-breakdown">
+                            <div class="breakdown-bar">
+                                <span style="width: 42%" title="Single Tests (595)"></span>
+                                <span style="width: 31%" title="Outlab Tests (444)"></span>
+                                <span style="width: 21%" title="Packages (291)"></span>
+                                <span style="width: 6%" title="Profiles (87)"></span>
+                            </div>
+                            <div class="breakdown-legend">
+                                <span><i class="dot-single"></i> Single (595)</span>
+                                <span><i class="dot-outlab"></i> Outlab (444)</span>
+                                <span><i class="dot-pkg"></i> Packages (291)</span>
+                                <span><i class="dot-prof"></i> Profiles (87)</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="bento-card spotlight-card reveal" data-delay="80">
+                        <span class="bento-tag">PRODUCTION FOOTPRINT</span>
+                        <div class="bento-big-stat">
+                            <strong data-count="7">0</strong><span>+</span>
+                        </div>
+                        <h3>Live Web Releases</h3>
+                        <p>Deployed across Vercel, Netlify, and GitHub Pages spanning Healthcare, EdTech, E-Commerce, Productivity, and Entertainment.</p>
+                    </article>
+
+                    <article class="bento-card spotlight-card reveal" data-delay="140">
+                        <span class="bento-tag">OPEN SOURCE</span>
+                        <div class="bento-big-stat">
+                            <strong data-count="9">0</strong><span>+</span>
+                        </div>
+                        <h3>Public GitHub Repos</h3>
+                        <p>Active repositories on <code>@ajmal-blit</code> including experimental utility builds like <a href="https://time-table-gamma-blush.vercel.app" target="_blank" rel="noreferrer" class="inline-accent-link">TimeTable <i class="fa-solid fa-arrow-up-right-from-square"></i></a>.</p>
+                    </article>
+
+                    <article class="bento-card spotlight-card reveal" data-delay="200">
+                        <span class="bento-tag">SECURITY &amp; DISCOVERY</span>
+                        <div class="bento-icon-stat"><i class="fa-solid fa-lock"></i><span>XSS + SEO</span></div>
+                        <h3>Hardened &amp; Indexed</h3>
+                        <p>Department Student Portal ships with Firebase Auth, Realtime DB security rules, Google Search indexing, and Analytics.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 05: CINEMATIC WORKFLOW -->
+        <section id="process" class="section process-section">
+            <div class="section-shell">
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>05</span> Build Workflow</div>
+                    <span class="section-code">SCENE 05 // FROM IDEA TO DEPLOY</span>
+                </div>
+
+                <div class="section-heading reveal">
+                    <div>
+                        <p class="section-kicker">How every product ships</p>
+                        <h2>Choreographed in <em class="serif-accent">four</em> deliberate acts.</h2>
+                    </div>
+                    <p>Click any stage below to inspect how structure, logic, motion, and verification come together.</p>
+                </div>
+
+                <div class="process-stage reveal">
+                    <div class="process-tabs" role="tablist" aria-label="Development process stages">
+                        <button type="button" class="process-tab active" data-step="0">
+                            <span>01</span>
+                            <div><strong>Domain &amp; Data Modeling</strong><small>Understanding real user flow</small></div>
+                        </button>
+                        <button type="button" class="process-tab" data-step="1">
+                            <span>02</span>
+                            <div><strong>Cinema-Grade Interface</strong><small>Visual hierarchy &amp; responsiveness</small></div>
+                        </button>
+                        <button type="button" class="process-tab" data-step="2">
+                            <span>03</span>
+                            <div><strong>Interactive State &amp; Logic</strong><small>Clean JS, Firebase &amp; Storage</small></div>
+                        </button>
+                        <button type="button" class="process-tab" data-step="3">
+                            <span>04</span>
+                            <div><strong>Hardening, SEO &amp; Ship</strong><small>Performance, XSS &amp; deployment</small></div>
+                        </button>
+                    </div>
+
+                    <div class="process-panel spotlight-card" id="process-panel">
+                        <div class="process-panel-head">
+                            <span class="process-act-badge" id="process-act-badge">ACT 01 // FOUNDATION</span>
+                            <span class="process-icon-box" id="process-icon-box"><i class="fa-solid fa-compass-drafting"></i></span>
+                        </div>
+                        <h3 id="process-title">Domain &amp; Data Modeling</h3>
+                        <p id="process-desc">Every project begins with real-world utility — structuring diagnostic test catalogs, student portal permissions, or storefront order flows so the logic stays effortless for the end user.</p>
+                        <ul class="process-checklist" id="process-checklist">
+                            <li><i class="fa-solid fa-check"></i><span>Map core user tasks and edge cases first</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Structure clean JSON, Firebase, or MySQL schemas</span></li>
+                            <li><i class="fa-solid fa-check"></i><span>Keep navigation intuitive across mobile &amp; desktop</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 06: EXPERIENCE -->
+        <section id="experience" class="section timeline-section">
+            <div class="section-shell">
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>06</span> Experience</div>
+                    <span class="section-code">SCENE 06 // FIELD RECORD</span>
+                </div>
+
+                <div class="timeline-layout">
+                    <div class="timeline-intro reveal">
+                        <p class="section-kicker">Real-world experience</p>
+                        <h2>Learning by <em class="serif-accent">building</em> and contributing.</h2>
+                        <p>Practical work has helped me understand responsibility, accuracy, communication, and the importance of consistent digital presence.</p>
+                    </div>
+
+                    <div class="cinematic-timeline reveal" data-delay="120">
+                        <article class="timeline-item spotlight-card">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-head">
+                                <div class="timeline-date"><span class="live-dot"></span> 6 months &amp; counting</div>
+                                <span class="timeline-badge">Active Role</span>
+                            </div>
+                            <h3>Social Media &amp; Data Entry</h3>
+                            <h4>Bridge for Better Health</h4>
+                            <p>Managed social media accounts, maintained online presence, and completed detailed data-entry work with a focus on accurate, organized records.</p>
+                            <div class="timeline-highlights">
+                                <span><i class="fa-solid fa-check-double"></i> Digital Presence Management</span>
+                                <span><i class="fa-solid fa-check-double"></i> High-Accuracy Record Keeping</span>
+                                <span><i class="fa-solid fa-check-double"></i> Healthcare Operations</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 07: EDUCATION -->
         <section id="education" class="section education-section">
             <div class="section-shell">
-                <div class="section-label reveal"><span>04</span> Education</div>
+                <div class="section-header-bar reveal">
+                    <div class="section-label"><span>07</span> Education</div>
+                    <span class="section-code">SCENE 07 // ACADEMIC LEDGER</span>
+                </div>
+
                 <div class="section-heading reveal">
                     <div>
                         <p class="section-kicker">Academic path</p>
-                        <h2>Building a strong technical foundation.</h2>
+                        <h2>Building a strong <em class="serif-accent">technical</em> foundation.</h2>
                     </div>
                     <p>My education combines computer science, programming fundamentals, and financial-computing knowledge.</p>
                 </div>
 
                 <div class="education-list">
-                    <article class="education-card reveal">
+                    <article class="education-card spotlight-card reveal">
                         <div class="education-year"><span class="live-dot"></span>2025 — Present</div>
-                        <div><h3>BSc in Computer Science</h3><p>Grace Valley College, Kadambuzha, Malappuram</p></div>
+                        <div class="education-main">
+                            <h3>BSc in Computer Science</h3>
+                            <p>Grace Valley College, Kadambuzha, Malappuram</p>
+                        </div>
+                        <span class="education-badge">Undergraduate</span>
                         <span class="education-index">01</span>
                     </article>
-                    <article class="education-card reveal" data-delay="80">
+
+                    <article class="education-card spotlight-card reveal" data-delay="70">
                         <div class="education-year"><span class="live-dot"></span>2024 — Present</div>
-                        <div><h3>Advanced Diploma in Computerized Financial Accounting</h3><p>Bright Academy, Valanchery, Malappuram</p></div>
+                        <div class="education-main">
+                            <h3>Advanced Diploma in Computerized Financial Accounting</h3>
+                            <p>Bright Academy, Valanchery, Malappuram</p>
+                        </div>
+                        <span class="education-badge">Financial Tech</span>
                         <span class="education-index">02</span>
                     </article>
-                    <article class="education-card reveal" data-delay="160">
+
+                    <article class="education-card spotlight-card reveal" data-delay="140">
                         <div class="education-year">2023 — 2025</div>
-                        <div><h3>Higher Secondary — Computer Science</h3><p>VHSS Valanchery, Malappuram</p></div>
+                        <div class="education-main">
+                            <h3>Higher Secondary — Computer Science</h3>
+                            <p>VHSS Valanchery, Malappuram</p>
+                        </div>
+                        <span class="education-badge">Completed</span>
                         <span class="education-index">03</span>
                     </article>
-                    <article class="education-card reveal" data-delay="240">
+
+                    <article class="education-card spotlight-card reveal" data-delay="210">
                         <div class="education-year">Early education</div>
-                        <div><h3>Schooling</h3><p>PKMM HSS, Edarikode, Kottakkal, Malappuram</p></div>
+                        <div class="education-main">
+                            <h3>Schooling</h3>
+                            <p>PKMM HSS, Edarikode, Kottakkal, Malappuram</p>
+                        </div>
+                        <span class="education-badge">Foundation</span>
                         <span class="education-index">04</span>
                     </article>
                 </div>
             </div>
         </section>
 
+        <!-- SECTION 08: CONNECT -->
         <section id="connect" class="section connect-section">
             <div class="connect-glow" aria-hidden="true"></div>
             <div class="section-shell connect-shell">
                 <div class="connect-copy reveal">
-                    <div class="section-label"><span>05</span> Connect</div>
+                    <div class="section-label"><span>08</span> Connect</div>
                     <p class="section-kicker">Have an idea?</p>
-                    <h2>Let’s create something worth remembering.</h2>
+                    <h2>Let’s create something <em class="serif-accent">worth</em> remembering.</h2>
                     <p>Tell me about your project, collaboration, or idea. I would love to hear what you are building.</p>
-                    <a href="mailto:ajmalnt4@gmail.com" class="mail-link">ajmalnt4@gmail.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+
+                    <div class="connect-direct-row">
+                        <a href="mailto:ajmalnt4@gmail.com" class="mail-link">
+                            ajmalnt4@gmail.com <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <button type="button" class="pill-action" id="connect-copy-email">
+                            <i class="fa-regular fa-copy"></i> Copy Email
+                        </button>
+                    </div>
+
+                    <div class="connect-socials">
+                        <a href="https://github.com/ajmal-blit" target="_blank" rel="noreferrer" class="connect-social-card">
+                            <i class="fa-brands fa-github"></i>
+                            <div><strong>GitHub</strong><small>@ajmal-blit</small></div>
+                        </a>
+                        <a href="https://www.instagram.com/ajmal.kx" target="_blank" rel="noreferrer" class="connect-social-card">
+                            <i class="fa-brands fa-instagram"></i>
+                            <div><strong>Instagram</strong><small>@ajmal.kx</small></div>
+                        </a>
+                    </div>
                 </div>
 
-                <form class="contact-form reveal" id="contact-form" data-delay="120" action="https://formspree.io/f/xjgnwbgn" method="POST">
+                <form class="contact-form spotlight-card reveal" id="contact-form" data-delay="120" action="https://formspree.io/f/xjgnwbgn" method="POST">
+                    <div class="form-intent-group">
+                        <span class="intent-label">Project Focus (Optional)</span>
+                        <div class="intent-chips" id="intent-chips">
+                            <button type="button" class="intent-chip" data-intent="Website Design &amp; Build">Website Build</button>
+                            <button type="button" class="intent-chip" data-intent="Web App / Calculator / Portal">Web App / Portal</button>
+                            <button type="button" class="intent-chip" data-intent="Collaboration">Collaboration</button>
+                            <button type="button" class="intent-chip" data-intent="General Inquiry">Just Say Hi</button>
+                        </div>
+                    </div>
+
                     <label>
                         <span>Your name</span>
                         <input type="text" name="name" placeholder="Enter your name" required autocomplete="name">
@@ -384,28 +1000,151 @@
                     </label>
                     <label>
                         <span>Your message</span>
-                        <textarea name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                        <textarea name="message" id="contact-message" rows="5" placeholder="Tell me about your project..." required></textarea>
                     </label>
                     <button type="submit" class="button button-primary magnetic">
                         <span>Send message</span>
                         <i class="fa-regular fa-paper-plane"></i>
                     </button>
-                    <p class="form-status"></p>
+                    <p class="form-status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </section>
     </main>
 
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-inner">
-            <div>
+            <div class="footer-brand">
                 <strong>AJMAL KX</strong>
                 <p>Designed and developed with curiosity.</p>
             </div>
-            <p>© <span id="year"></span> Ajmal Kx. All rights reserved.</p>
-            <a href="#home">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+            <p class="footer-copy">© <span id="year"></span> Ajmal Kx. All rights reserved.</p>
+            <div class="footer-right">
+                <span class="footer-shortcut">Press <kbd>⌘K</kbd> for Quick Jump</span>
+                <a href="#home">Back to top <i class="fa-solid fa-arrow-up"></i></a>
+            </div>
         </div>
     </footer>
+
+    <!-- CASE STUDY MODAL -->
+    <div class="cinema-modal" id="case-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+        <div class="cinema-modal-backdrop" data-close-modal="case-modal"></div>
+        <div class="cinema-modal-dialog">
+            <button type="button" class="modal-close" data-close-modal="case-modal" aria-label="Close case study">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="case-modal-media">
+                <img id="case-modal-img" src="" alt="">
+                <span class="case-modal-num" id="case-modal-num">07</span>
+            </div>
+            <div class="case-modal-body">
+                <span class="section-kicker" id="case-modal-category">Healthcare</span>
+                <h2 id="case-modal-title">Project Title</h2>
+                <p id="case-modal-summary"></p>
+
+                <div class="case-modal-columns">
+                    <div>
+                        <h4>Key Capabilities</h4>
+                        <ul id="case-modal-features"></ul>
+                    </div>
+                    <div>
+                        <h4>Architecture &amp; Stack</h4>
+                        <div class="project-tags" id="case-modal-tags"></div>
+                    </div>
+                </div>
+
+                <div class="case-modal-actions">
+                    <a id="case-modal-live" href="#" target="_blank" rel="noreferrer" class="button button-primary">
+                        <span>Visit Live Site</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a id="case-modal-repo" href="#" target="_blank" rel="noreferrer" class="button button-ghost">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub Repo</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEVELOPER SPEC SHEET / DOSSIER MODAL -->
+    <div class="cinema-modal" id="dossier-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dossier-modal-title">
+        <div class="cinema-modal-backdrop" data-close-modal="dossier-modal"></div>
+        <div class="cinema-modal-dialog dossier-dialog">
+            <button type="button" class="modal-close" data-close-modal="dossier-modal" aria-label="Close developer spec sheet">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="dossier-header">
+                <div>
+                    <span class="section-kicker">Developer Spec Sheet</span>
+                    <h2 id="dossier-modal-title">Ajmal Kx</h2>
+                    <p>Web Developer • BSc Computer Science Student • Malappuram, Kerala, India</p>
+                </div>
+                <span class="live-status"><span class="live-dot"></span> Open to Projects</span>
+            </div>
+
+            <div class="dossier-grid">
+                <div class="dossier-block">
+                    <h4>Core Stack</h4>
+                    <p>HTML5, CSS3, JavaScript, Python, C, C++, MySQL, Git, Firebase Auth &amp; Realtime DB, SEO, PWA, Vercel &amp; Netlify.</p>
+                </div>
+                <div class="dossier-block">
+                    <h4>Experience</h4>
+                    <p><strong>Social Media &amp; Data Entry</strong> — Bridge for Better Health (6 months &amp; counting). Online presence management &amp; structured record keeping.</p>
+                </div>
+                <div class="dossier-block">
+                    <h4>Education</h4>
+                    <ul>
+                        <li><strong>2025 — Present:</strong> BSc Computer Science, Grace Valley College</li>
+                        <li><strong>2024 — Present:</strong> Adv. Diploma in Computerized Financial Accounting, Bright Academy</li>
+                        <li><strong>2023 — 2025:</strong> Higher Secondary (CS), VHSS Valanchery</li>
+                        <li><strong>Schooling:</strong> PKMM HSS, Edarikode</li>
+                    </ul>
+                </div>
+                <div class="dossier-block">
+                    <h4>Shipped Deployments (7+)</h4>
+                    <ul>
+                        <li>Thyrocare Quick Test Billing (1,417+ tests)</li>
+                        <li>Medical Lab Website (Bridge for Better Health)</li>
+                        <li>Department Student Portal (Firebase + SEO)</li>
+                        <li>Lorenza Store (Verified Login + WhatsApp Order)</li>
+                        <li>Utility Tracker, Anime Discovery, Portfolio I</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="case-modal-actions">
+                <a href="mailto:ajmalnt4@gmail.com" class="button button-primary">
+                    <i class="fa-regular fa-envelope"></i>
+                    <span>Email ajmalnt4@gmail.com</span>
+                </a>
+                <a href="https://github.com/ajmal-blit" target="_blank" rel="noreferrer" class="button button-ghost">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub Profile</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMAND PALETTE (⌘K / Ctrl+K) -->
+    <div class="cmd-palette" id="cmd-palette" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="cmd-backdrop" id="cmd-backdrop"></div>
+        <div class="cmd-box">
+            <div class="cmd-input-wrap">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="cmd-input" placeholder="Jump to section, open project, switch theme..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <ul class="cmd-results" id="cmd-results"></ul>
+        </div>
+    </div>
+
+    <!-- CINEMATIC TOAST -->
+    <div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Copied to clipboard</span>
+    </div>
 
     <script src="script.js"></script>
 </body>
